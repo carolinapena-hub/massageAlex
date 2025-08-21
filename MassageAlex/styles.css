@@ -1,0 +1,149 @@
+:root{
+  --bg:#0f172a;          /* dark slate */
+  --card:#0b1224;
+  --muted:#94a3b8;
+  --text:#e5e7eb;
+  --brand:#7c3aed;       /* violet */
+  --brand-2:#22d3ee;     /* cyan */
+  --ring: 0 0 0 3px color-mix(in oklab, var(--brand) 35%, transparent);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font:16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(1200px 600px at 10% -10%, color-mix(in oklab, var(--brand) 12%, transparent), transparent 60%),
+    radial-gradient(1000px 600px at 110% 10%, color-mix(in oklab, var(--brand-2) 10%, transparent), transparent 60%),
+    var(--bg);
+}
+
+/* Header */
+.site-header{
+  position:sticky; top:0; z-index:50;
+  display:flex; align-items:center; justify-content:space-between;
+  gap:1rem; padding:0.75rem 1rem; backdrop-filter:saturate(180%) blur(10px);
+  background:color-mix(in oklab, var(--bg) 85%, transparent);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.logo{
+  font-weight:700; letter-spacing:.3px; text-decoration:none; color:var(--text);
+}
+.site-nav{display:flex; gap:.75rem; align-items:center}
+.site-nav a{
+  color:var(--text); text-decoration:none; padding:.5rem .75rem; border-radius:999px;
+}
+.site-nav a:hover{background:rgba(255,255,255,.06)}
+.nav-toggle{
+  display:none; background:transparent; border:0; cursor:pointer;
+}
+.nav-toggle-bar{display:block; width:24px; height:2px; background:var(--text); margin:5px 0}
+
+/* Hero */
+.hero{
+  position:relative; display:grid; place-items:center; text-align:center;
+  min-height:68vh; padding:6rem 1rem 4rem;
+}
+.hero-content{max-width:850px}
+.hero h1{font-size:clamp(2rem, 5vw, 3rem); line-height:1.1; margin:.25rem 0 .5rem}
+.hero p{color:var(--muted); margin:0 0 1.25rem}
+.hero-actions{display:flex; gap:.75rem; justify-content:center; flex-wrap:wrap}
+.hero-badge{
+  position:absolute; right:1rem; top:1rem; font-size:.9rem; color:gold; opacity:.8
+}
+
+/* Sections */
+.section{padding:4rem 1rem}
+.section.alt{background:rgba(255,255,255,.03)}
+.container{max-width:1100px; margin:0 auto}
+.section-header h2{font-size:clamp(1.5rem, 3vw, 2rem); margin:0 0 .25rem}
+.section-header p{color:var(--muted); margin:0 0 1.25rem}
+
+/* Grid & Cards */
+.grid{display:grid; gap:1rem}
+.grid.two{grid-template-columns:repeat(2, minmax(0,1fr))}
+.grid.three{grid-template-columns:repeat(3, minmax(0,1fr))}
+@media (max-width:900px){
+  .grid.two, .grid.three{grid-template-columns:1fr}
+}
+.card{
+  background:var(--card); border:1px solid rgba(255,255,255,.06);
+  border-radius:18px; padding:1.25rem; box-shadow:0 8px 24px rgba(0,0,0,.25);
+}
+.list-check{padding-left:1.25rem; margin:.75rem 0 0}
+.list-check li{margin:.25rem 0}
+
+/* Benefits */
+.benefit{
+  background:var(--card); border:1px solid rgba(255,255,255,.06);
+  border-radius:14px; padding:1rem
+}
+
+/* Pricing */
+.pricing{display:grid; gap:1rem; grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:900px){.pricing{grid-template-columns:1fr}}
+.price-card{
+  background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:18px; padding:1.25rem; display:flex; flex-direction:column; gap:.5rem;
+}
+.price-card .price-title{font-weight:600}
+.price-card .price-amt{font-size:1.75rem}
+.price-card.featured{outline:2px solid color-mix(in oklab, var(--brand) 55%, transparent)}
+
+/* Buttons & Links */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
+  padding:.65rem 1rem; border-radius:999px; text-decoration:none; cursor:pointer; border:1px solid transparent;
+}
+.btn-primary{background:linear-gradient(90deg, var(--brand), var(--brand-2)); color:white}
+.btn-primary:hover{filter:saturate(110%) brightness(1.05)}
+.btn-outline{background:transparent; border-color:rgba(255,255,255,.2); color:var(--text)}
+.btn-outline:hover{border-color:rgba(255,255,255,.35)}
+.btn-ghost{background:rgba(255,255,255,.06); color:var(--text)}
+.link{color:var(--brand-2)}
+
+/* Form */
+.form{display:grid; gap:1rem}
+.field{display:flex; flex-direction:column; gap:.4rem}
+.field input, .field select, .field textarea{
+  width:100%; padding:.7rem .85rem; border-radius:12px; border:1px solid rgba(255,255,255,.12);
+  background:rgba(12,15,28,.7); color:var(--text);
+}
+.field input:focus, .field select:focus, .field textarea:focus{
+  outline:none; box-shadow:var(--ring); border-color:transparent;
+}
+.field small.error{color:#ffb4b4; min-height:1em}
+.form-actions{display:flex; gap:1rem; align-items:center; flex-wrap:wrap}
+.privacy{color:var(--muted); font-size:.9rem}
+
+/* Footer */
+.site-footer{padding:2.5rem 1rem; border-top:1px solid rgba(255,255,255,.06)}
+.footer-grid{display:grid; gap:1rem; grid-template-columns:2fr 1fr 1fr}
+.footer-grid nav{display:flex; flex-direction:column; gap:.25rem}
+.copy{opacity:.7}
+@media (max-width:900px){.footer-grid{grid-template-columns:1fr}}
+
+/* Info details */
+.info{margin-top:1rem}
+.info summary{cursor:pointer; padding:.5rem .75rem; background:rgba(255,255,255,.06); border-radius:10px}
+
+/* Toast */
+.toast{
+  position:fixed; left:50%; bottom:24px; transform:translateX(-50%);
+  background:var(--card); color:var(--text); padding:.75rem 1rem; border-radius:12px;
+  border:1px solid rgba(255,255,255,.08); box-shadow:0 8px 24px rgba(0,0,0,.35);
+}
+
+/* Mobile nav */
+@media (max-width:760px){
+  .nav-toggle{display:block}
+  .site-nav{
+    position:fixed; inset:64px 12px auto 12px;
+    background:var(--card); border:1px solid rgba(255,255,255,.08);
+    border-radius:18px; padding:.5rem; display:none; flex-direction:column;
+  }
+  .site-nav.open{display:flex}
+}
